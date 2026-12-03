@@ -47,5 +47,6 @@ export interface ParsedDescription {
 export interface WaPayload {
   phone: string;
   message: string;
-  isGroup: boolean;
+  /** WABLAS menerima string, bukan boolean. */
+  isGroup: 'true' | 'false';
 }

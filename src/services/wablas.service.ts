@@ -5,15 +5,15 @@ import type { Region, WaPayload } from '../types';
 export type Audience = 'group' | 'private' | 'private8h';
 
 export function resolveRecipient(region: Region, audience: Audience): Pick<WaPayload, 'phone' | 'isGroup'> {
-  if (config.wa.testing) return { phone: config.wa.testingPrivateId, isGroup: false };
+  if (config.wa.testing) return { phone: config.wa.testingPrivateId, isGroup: 'false' };
 
   switch (audience) {
     case 'group':
-      return { phone: config.wa.groupIds[region], isGroup: true };
+      return { phone: config.wa.groupIds[region], isGroup: 'true' };
     case 'private':
-      return { phone: config.wa.privateId, isGroup: false };
+      return { phone: config.wa.privateId, isGroup: 'false' };
     case 'private8h':
-      return { phone: config.wa.privateId8h, isGroup: false };
+      return { phone: config.wa.privateId8h, isGroup: 'false' };
   }
 }
 

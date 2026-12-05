@@ -70,7 +70,8 @@ function systemName(region: Region): string {
 
 function compose(ctx: MessageContext, heading: string[], rows: string[]): string {
   return [
-    `*Scada Event - ${systemName(ctx.region)}*`,
+    // ⭐ = penanda pesan berasal dari service ini.
+    `⭐ *Scada Event - ${systemName(ctx.region)}*`,
     SEPARATOR,
     `*${ctx.day} ${ctx.notifTime}*`,
     SEPARATOR,

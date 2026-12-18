@@ -99,10 +99,12 @@ async function handleOpenBreaker(row: OpenBreaker, pending: ScadaAlarm[], clock:
   }
 
   const ctx = buildContext(region, clock, row, row.gi);
-  const elapsedSeconds = moment().diff(moment(row.processtime).subtract(DB_UTC_OFFSET_HOURS, 'hours'), 'seconds');
 
-  const escalation = pickEscalation(row, elapsedSeconds);
-  if (escalation) await sendEscalation(row, ctx, escalation);
+  // SEMENTARA DINONAKTIFKAN: notif eskalasi (30m/60m/8 jam) tidak dikirim dan flag send_* tidak diubah,
+  // jadi saat diaktifkan lagi eskalasi yang sudah jatuh tempo akan langsung terkirim (satu per tick).
+  // const elapsedSeconds = moment().diff(moment(row.processtime).subtract(DB_UTC_OFFSET_HOURS, 'hours'), 'seconds');
+  // const escalation = pickEscalation(row, elapsedSeconds);
+  // if (escalation) await sendEscalation(row, ctx, escalation);
 
   const close = findClose(pending, row.gi, ctx.feeder);
   if (!close) return pending;
